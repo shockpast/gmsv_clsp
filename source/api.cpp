@@ -53,10 +53,6 @@ void clsp::api::Initialize(GarrysMod::Lua::ILuaBase* LUA)
 
 void clsp::api::Shutdown(GarrysMod::Lua::ILuaBase* LUA)
 {
-	for (const auto& rule : rules)
-		if (rule.reference != -1)
-			LUA->ReferenceFree(rule.reference);
-
 	rules.clear();
 }
 
