@@ -10,7 +10,7 @@ public:
   CServerPlugin();
 	~CServerPlugin();
 
-  virtual bool Load(CreateInterfaceFn interfaceFactory, CreateInterfaceFn gameServerFactory);
+  	virtual bool Load(CreateInterfaceFn interfaceFactory, CreateInterfaceFn gameServerFactory);
 	virtual void Unload(void);
 	virtual void Pause(void);
 	virtual void UnPause(void);
@@ -30,8 +30,8 @@ public:
 	virtual void OnQueryCvarValueFinished(QueryCvarCookie_t iCookie, edict_t* pPlayerEntity, EQueryCvarValueStatus eStatus, const char* pCvarName, const char* pCvarValue);
 	virtual void OnEdictAllocated(edict_t* edict);
 	virtual void OnEdictFreed(const edict_t* edict);
-	virtual bool LuaInit(GarrysMod::Lua::ILuaInterface* LUA);
-	virtual void LuaShutdown(GarrysMod::Lua::ILuaInterface* LUA);
+	bool LuaInit(GarrysMod::Lua::ILuaInterface* LUA);
+	void LuaShutdown(GarrysMod::Lua::ILuaInterface* LUA);
 
 public:
 	GarrysMod::Lua::ILuaInterface* m_pLua = nullptr;

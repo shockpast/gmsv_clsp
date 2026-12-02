@@ -192,7 +192,5 @@ bool CServerPlugin::LuaInit(GarrysMod::Lua::ILuaInterface* LUA)
 //---------------------------------------------------------------------------------
 void CServerPlugin::LuaShutdown(GarrysMod::Lua::ILuaInterface* LUA)
 {
-	this->m_pLua = nullptr;
-
 	clsp::api::Shutdown(this->m_pLua);
 }
